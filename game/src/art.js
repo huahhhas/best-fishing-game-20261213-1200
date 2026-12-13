@@ -67,8 +67,8 @@ export function drawSky(ctx, pal, dayT, time, stars) {
     ctx.beginPath(); ctx.arc(sunX, sunY, 34, 0, Math.PI * 2); ctx.fill();
   }
   if (dayT > 0.72) {
-    const mx = lerp(1020, 760, (dayT - 0.72) / 0.28);
-    const my = lerp(300, 110, (dayT - 0.72) / 0.28);
+    const mx = lerp(880, 760, (dayT - 0.72) / 0.28);
+    const my = lerp(215, 110, (dayT - 0.72) / 0.28);
     const glow = ctx.createRadialGradient(mx, my, 6, mx, my, 110);
     glow.addColorStop(0, "rgba(220,232,255,0.55)");
     glow.addColorStop(1, "rgba(220,232,255,0)");
@@ -76,8 +76,12 @@ export function drawSky(ctx, pal, dayT, time, stars) {
     ctx.fillRect(mx - 120, my - 120, 240, 240);
     ctx.fillStyle = "#eef2ff";
     ctx.beginPath(); ctx.arc(mx, my, 27, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = css(mix(pal.top, pal.mid, 0.35), 0.88);
-    ctx.beginPath(); ctx.arc(mx + 16, my - 8, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = css(mix(pal.top, pal.mid, 0.35), 0.55);
+    ctx.beginPath(); ctx.arc(mx + 19, my - 9, 21, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(190,205,235,0.5)";
+    for (const [cx, cy, cr] of [[-9, 6, 4.5], [2, -11, 3.4], [-14, -5, 2.8]]) {
+      ctx.beginPath(); ctx.arc(mx + cx, my + cy, cr, 0, Math.PI * 2); ctx.fill();
+    }
   }
   return { sunX, sunY };
 }
@@ -319,6 +323,24 @@ export function drawFish(ctx, sp, x, y, size, dir, t, alpha = 1, flash = 0) {
         ctx.stroke();
       }
     }
+  } else if (sp.pattern === "ink") {
+    ctx.fillStyle = "rgba(16,20,38,0.75)";
+    for (let i = 0; i < 7; i++) {
+      const px = -L * 0.34 + ((i * 41) % 72) / 100 * L * 0.9;
+      const py = -Hh * 0.3 + ((i * 59) % 55) / 100 * Hh * 0.8;
+      ctx.beginPath(); ctx.ellipse(px, py, size * (0.05 + (i % 3) * 0.02), size * 0.04, i, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (sp.pattern === "crown") {
+    ctx.fillStyle = "#ffd166";
+    for (let i = 0; i < 5; i++) {
+      const px = L * 0.02 + i * L * 0.085;
+      ctx.beginPath();
+      ctx.moveTo(px, -Hh * 0.34); ctx.lineTo(px + L * 0.04, -Hh * 0.78); ctx.lineTo(px + L * 0.08, -Hh * 0.34);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = "rgba(255,209,102,0.85)"; ctx.lineWidth = Math.max(2, size * 0.035);
+    ctx.beginPath(); ctx.moveTo(-L * 0.44, Hh * 0.08);
+    ctx.quadraticCurveTo(0, -Hh * 0.24, L * 0.5, -Hh * 0.02); ctx.stroke();
   } else if (sp.pattern === "glow") {
     const gg = ctx.createRadialGradient(L * 0.42, Hh * 0.3, 1, L * 0.42, Hh * 0.3, size * 0.3);
     gg.addColorStop(0, "rgba(190,255,220,0.95)");
