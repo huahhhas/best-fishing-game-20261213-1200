@@ -36,6 +36,18 @@ export const SPECIES = [
     body: "#d8d3c3", belly: "#ffffff", fin: "#8f8672", pattern: "comet", blurb: "Older than the dock, the ledger, and possibly the lake." },
   { id: "leviathan", name: "Gilded Leviathan", rarity: 4, zone: 2, depth: 0.9, kg: [10.0, 26.0], coins: 420, strength: 2.6,  speed: 1.2, when: "night",
     body: "#e0a92e", belly: "#ffe9a8", fin: "#9c6b14", pattern: "scales", blurb: "The last page of the ledger is reserved for this one." },
+  { id: "dace",     name: "Brassback Dace",   rarity: 0, zone: 0, depth: 0.3,  kg: [0.15, 0.7], coins: 6,   strength: 0.42, speed: 1.8, when: "day",
+    body: "#c98a4b", belly: "#f6ddae", fin: "#8a5a28", pattern: "stripe", blurb: "Polishes its back on the dock posts every morning." },
+  { id: "sunfish",  name: "Opal Sunfish",     rarity: 1, zone: 0, depth: 0.38, kg: [0.4, 1.4],  coins: 18,  strength: 0.65, speed: 1.3, when: "day",
+    body: "#7fc7c9", belly: "#ffe9c9", fin: "#e08a5a", pattern: "scales", blurb: "Changes colour when it is showing off. It is always showing off." },
+  { id: "goby",     name: "Inkblot Goby",     rarity: 1, zone: 0, depth: 0.72, kg: [0.3, 1.1],  coins: 20,  strength: 0.7,  speed: 1.0, when: "night",
+    body: "#3c4666", belly: "#aebadd", fin: "#232c47", pattern: "ink", blurb: "Writes its name in ink on the lakebed, then denies everything." },
+  { id: "salmon",   name: "Cinder Salmon",    rarity: 2, zone: 1, depth: 0.42, kg: [1.8, 5.2],  coins: 62,  strength: 1.45, speed: 2.0, when: "dawn",
+    body: "#b8543f", belly: "#f2c9a8", fin: "#6e2f26", pattern: "spots", blurb: "Runs at first light like the lake owes it money." },
+  { id: "gar",      name: "Gravewater Gar",   rarity: 3, zone: 2, depth: 0.55, kg: [3.5, 9.0],  coins: 165, strength: 1.85, speed: 1.7, when: "night",
+    body: "#46685c", belly: "#cfe0c8", fin: "#274239", pattern: "glow", blurb: "All teeth and patience. Mostly teeth, honestly." },
+  { id: "crown",    name: "Crown of Duskwater", rarity: 4, zone: 2, depth: 0.82, kg: [9.0, 24.0], coins: 520, strength: 2.8, speed: 1.45, when: "rain",
+    body: "#8a6fd6", belly: "#ffe9a8", fin: "#ffd166", pattern: "crown", blurb: "Only rises when rain drums on the surface like a coronation." },
 ];
 
 export const BAITS = [
@@ -43,12 +55,14 @@ export const BAITS = [
   { id: "grub",  name: "Glow Grub",      cost: 15,  pack: 5, rareBoost: 0.9,  biteSpeed: 1.25, desc: "5 pack. Rare fish notice the glow." },
   { id: "fruit", name: "Starfruit Slice", cost: 40, pack: 3, rareBoost: 1.9,  biteSpeed: 1.15, desc: "3 pack. Epic fish cannot resist." },
   { id: "lure",  name: "Moon Lure",      cost: 110, pack: 1, rareBoost: 3.4,  biteSpeed: 0.95, desc: "Single use. Legends turn their heads." },
+  { id: "chum",  name: "Chum Slick",     cost: 25,  pack: 3, rareBoost: 0.5,  biteSpeed: 1.65, desc: "3 pack. A glittering slick — bites come fast." },
 ];
 
 export const UPGRADES = [
   { id: "rod",  name: "Willow Rod",   costs: [60, 140, 300], desc: "Longer, steadier casts into the deep." },
   { id: "line", name: "Silk Line",    costs: [50, 120, 260], desc: "A wider safe band before the line snaps." },
   { id: "reel", name: "Brass Reel",   costs: [55, 130, 280], desc: "Win line back faster in a fight." },
+  { id: "lantern", name: "Ledger Lantern", costs: [45, 110, 240], desc: "Dusk & night rare fish drift into its glow." },
 ];
 
 export const QUEST_POOL = [
@@ -58,6 +72,27 @@ export const QUEST_POOL = [
   { id: "weight",  text: (n) => `Haul ${n} kg of fish`,         target: () => 12, reward: 45, metric: "kg" },
   { id: "perfect", text: (n) => `Hook ${n} fish perfectly`,     target: () => 2,  reward: 50, metric: "perfect" },
   { id: "deep",    text: (n) => `Catch ${n} fish from the deep`, target: () => 2, reward: 45, metric: "deep" },
+  { id: "combo",   text: (n) => `Build a ${n}-fish streak`,       target: () => 3, reward: 50, metric: "bestCombo" },
+  { id: "counter", text: (n) => `Counter ${n} surging runs`,     target: () => 4, reward: 55, metric: "counters" },
+  { id: "trophy",  text: (n) => `Land ${n} trophy-size fish`,    target: () => 1, reward: 70, metric: "trophies" },
+];
+
+// Angler ranks, earned by lifetime score. The ledger remembers.
+export const RANKS = [
+  { name: "Dock Novice", at: 0 },
+  { name: "Bobber Watcher", at: 250 },
+  { name: "Ledger Hand", at: 700 },
+  { name: "Dusk Angler", at: 1500 },
+  { name: "Moonrise Fisher", at: 2800 },
+  { name: "Keeper of Duskwater", at: 5000 },
+  { name: "Ledger Legend", at: 8500 },
+];
+
+// What the lake occasionally gives back instead of a fish.
+export const TREASURES = [
+  { id: "cache", name: "Sunken coin cache", coins: [35, 90], note: "Old coins, still spendable. The lake keeps no receipts." },
+  { id: "bottle", name: "Message in a bottle", coins: [15, 40], note: "\u201cThe big one is real. — a previous keeper\u201d" },
+  { id: "charm", name: "Golden hook charm", coins: [60, 140], note: "Warm to the touch. Somewhere, a legend turns its head." },
 ];
 
 export const WEATHERS = [
