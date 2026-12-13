@@ -102,4 +102,10 @@ export class LakeAudio {
   buy()    { this.coin(); this.tone(1046, 0.25, "triangle", 0.1, 0.05); }
   quest()  { [784, 988, 1174, 1568].forEach((f, i) => this.tone(f, 0.4, "triangle", 0.12, i * 0.09)); }
   ui()     { this.tone(740, 0.07, "sine", 0.05); }
+  counter() { this.tone(988, 0.14, "triangle", 0.15); this.tone(1318, 0.2, "triangle", 0.13, 0.07); this.noise(0.16, 0.1, 2400, "bandpass"); }
+  wrongWay() { this.tone(330, 0.22, "sawtooth", 0.06, 0, 247); }
+  frenzy() { [659, 784, 988, 1174, 1568].forEach((f, i) => this.tone(f, 0.32, "triangle", 0.11, i * 0.07)); }
+  treasure() { [784, 1046, 1318, 1568, 2093].forEach((f, i) => this.tone(f, 0.45, "sine", 0.12, i * 0.09)); this.coin(); }
+  combo(n = 1) { const base = 784 * Math.pow(1.059, Math.min(10, n)); this.tone(base, 0.22, "triangle", 0.12); this.tone(base * 1.335, 0.3, "triangle", 0.1, 0.08); }
+  grade(perfect) { if (perfect) { this.tone(1568, 0.3, "sine", 0.12); this.tone(2093, 0.4, "sine", 0.1, 0.09); } }
 }
